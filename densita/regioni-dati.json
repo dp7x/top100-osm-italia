@@ -1,0 +1,102 @@
+{
+  "piemonte": {
+    "nodes": 25680224,
+    "areaKm2": 25406.342229,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "valle-d-aosta": {
+    "nodes": 2518381,
+    "areaKm2": 3261.80735,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "lombardia": {
+    "nodes": 32920862,
+    "areaKm2": 23878.525522,
+    "snapshot": "2026-12-29T21:22:51Z"
+  },
+  "trentino-alto-adige": {
+    "nodes": 11497046,
+    "areaKm2": 13607.773968,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "veneto": {
+    "nodes": 27292812,
+    "areaKm2": 18345.852443,
+    "snapshot": "2026-12-29T21:22:51Z"
+  },
+  "friuli-venezia-giulia": {
+    "nodes": 10858861,
+    "areaKm2": 7920.282091,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "liguria": {
+    "nodes": 9000935,
+    "areaKm2": 5423.302289,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "emilia-romagna": {
+    "nodes": 21018368,
+    "areaKm2": 22501.776599,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "toscana": {
+    "nodes": 22115043,
+    "areaKm2": 22990.397313,
+    "snapshot": "2026-12-29T21:22:51Z"
+  },
+  "umbria": {
+    "nodes": 4547955,
+    "areaKm2": 8454.133434,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "marche": {
+    "nodes": 6354309,
+    "areaKm2": 9327.21133,
+    "snapshot": "2026-12-29T21:22:51Z"
+  },
+  "lazio": {
+    "nodes": 14263065,
+    "areaKm2": 17207.51216,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "abruzzo": {
+    "nodes": 17252788,
+    "areaKm2": 10796.989832,
+    "snapshot": "2026-12-29T21:22:51Z"
+  },
+  "molise": {
+    "nodes": 2796874,
+    "areaKm2": 4441.10772,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "campania": {
+    "nodes": 10297348,
+    "areaKm2": 13604.285172,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "puglia": {
+    "nodes": 18830768,
+    "areaKm2": 19352.990084,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "basilicata": {
+    "nodes": 6306404,
+    "areaKm2": 9992.747001,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "calabria": {
+    "nodes": 7420787,
+    "areaKm2": 15078.298169,
+    "snapshot": "2026-12-26T21:21:21Z"
+  },
+  "sicilia": {
+    "nodes": 15590176,
+    "areaKm2": 25718.799343,
+    "snapshot": "2026-12-28T21:21:02Z"
+  },
+  "sardegna": {
+    "nodes": 11402336,
+    "areaKm2": 24128.162315,
+    "snapshot": "2026-12-28T21:21:02Z"
+  }
+}

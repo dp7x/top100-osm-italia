@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Densità OSM · Sicilia</title>
+  <link rel="stylesheet" href="../assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="../assets/stile.css">
+  <script defer src="../assets/vendor/leaflet.js"></script>
+  <script defer src="../assets/vendor/proj4.js"></script>
+  <script defer src="../assets/scala.js"></script>
+  <script defer src="../assets/mappa.js"></script>
+</head>
+<body data-grid="regional">
+  <main>
+    <div id="map" aria-label="Mappa della densità dei nodi OpenStreetMap"></div>
+    <aside class="panel" aria-label="Filtri della mappa">
+	<a class="back-link" href="../">← Regioni</a>
+      <header>
+        <div>
+          <p id="area">Sicilia</p>
+          <h1>Densità OSM</h1>
+        </div>
+        <button id="reset-view" class="reset" type="button" aria-label="Centra la mappa sull’area" title="Centra la mappa sull’area">⌖</button>
+      </header>
+      <p class="snapshot" id="snapshot"></p>
+      <div class="modes" role="group" aria-label="Visualizzazione">
+        <button type="button" data-mode="density" aria-pressed="true">Densità</button>
+        <button type="button" data-mode="date" aria-pressed="false">Ultima modifica</button>
+      </div>
+      <label id="period-group" class="period" hidden>
+        Data dell’ultima modifica
+        <select id="period">
+          <option value="0">Qualsiasi data</option>
+          <option value="7">Ultimi 7 giorni</option>
+          <option value="30">Ultimi 30 giorni</option>
+          <option value="90">Ultimi 90 giorni</option>
+          <option value="365">Ultimo anno</option>
+        </select>
+      </label>
+      <details class="filters">
+        <summary>Categorie <span id="selection">Tutto</span></summary>
+        <div id="categories" class="categories"></div>
+      </details>
+      <section class="legend" aria-label="Legenda">
+        <p id="legend-title">Nodi per km²</p>
+        <div id="legend"></div>
+        <p id="legend-note">Calcolata sulla superficie dell’intero riquadro.</p>
+      </section>
+      <p id="status" role="status">Caricamento della griglia…</p>
+    </aside>
+  </main>
+</body>
+</html>

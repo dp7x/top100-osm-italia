@@ -1,0 +1,61 @@
+:root {
+  --osm-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --osm-ink: #2c3e50;
+  --osm-page: #f5f7fa;
+  --osm-line: #dce5ef;
+  --osm-accent: #1d5e8e;
+  --osm-accent-soft: #e8f4fc;
+}
+
+.osm-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid var(--osm-line);
+  background: #fff;
+  color: var(--osm-ink);
+  text-align: left;
+}
+
+.osm-navigation--classifiche {
+  margin-bottom: 24px;
+  padding-inline: 0;
+}
+
+.osm-navigation strong {
+  font-size: .88rem;
+}
+
+.osm-navigation > div {
+  display: flex;
+  gap: 6px;
+}
+
+.osm-navigation a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 11px;
+  border-radius: 6px;
+  color: var(--osm-accent);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.osm-navigation a:hover,
+.osm-navigation a[aria-current] {
+  background: var(--osm-accent-soft);
+}
+
+.osm-navigation a[aria-current] {
+  box-shadow: inset 0 -2px 0 #3498db;
+}
+
+.osm-navigation a:focus-visible {
+  outline: 2px solid var(--osm-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Densità OSM · Mappa nazionale PNG</title>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <script defer src="assets/vendor/leaflet.js"></script>
+  <script defer src="assets/vendor/proj4.js"></script>
+  <script defer src="assets/scala.js"></script>
+  <script defer src="assets/regioni.js?v=2"></script>
+</head>
+<body data-mappa="png">
+  <main>
+    <section class="panel" aria-labelledby="titolo">
+      <h1 id="titolo">Mappa nazionale OSM</h1>
+      <a class="overview" href="./">← Torna alle regioni</a>
+      <div>
+        <label for="regione">Scegli una regione</label>
+        <select id="regione" disabled>
+          <option value="">Seleziona una regione</option>
+        </select>
+        <p id="region-detail" aria-live="polite"></p>
+        <a id="open-region" hidden>Apri la mappa regionale →</a>
+      </div>
+      <section aria-labelledby="legenda-titolo">
+        <h2 id="legenda-titolo">Densità dei quadratini (nodi/km²)</h2>
+        <ul id="legend"></ul>
+        <p class="note" id="legend-note"></p>
+      </section>
+      <p id="status" role="status">Caricamento delle regioni…</p>
+    </section>
+    <div id="map" aria-label="Mappa della densità OSM con regioni selezionabili"></div>
+  </main>
+  <footer>
+    Dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> ·
+    Confini ISTAT 2026 via <a href="https://github.com/guglielmo/geojson-italy">geojson-italy</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, semplificati)
+  </footer>
+</body>
+</html>

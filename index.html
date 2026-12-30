@@ -183,7 +183,18 @@
             text-overflow: ellipsis;
         }
 
-        .year-btn:hover {
+        button.year-btn { font: inherit; font-weight: bold; cursor: pointer; }
+        button.year-btn:disabled {
+            color: #526579;
+            background: #e8edf2;
+            border-color: #dce5ef;
+            cursor: default;
+            padding: 8px 4px;
+        }
+        button.year-btn small { display: block; font-size: .68rem; white-space: normal; }
+        button.year-btn:enabled small { display: none; }
+
+        .year-btn:not(:disabled):hover {
             background: #e8f4fc;
             border-color: #3498db;
             transform: translateY(-2px);
@@ -411,9 +422,17 @@
 		}		
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="statistiche-osm.css">
 </head>
 <body>
     <div class="container">
+  <nav class="osm-navigation osm-navigation--classifiche" aria-label="Statistiche OpenStreetMap Italia">
+    <strong>Statistiche OpenStreetMap Italia</strong>
+    <div>
+      <a href="./" aria-current="page">Classifiche</a>
+      <a href="densita/">Densità</a>
+    </div>
+  </nav>
         <h1><i class="fas fa-map-marked-alt"></i> Top 100 Mapper OSM ITALIA</h1>
         
         <div class="subtitle">
@@ -463,7 +482,9 @@
                 <a href="?year=2023" class="year-btn" data-year="2023">2023</a>
                 <a href="?year=2024" class="year-btn" data-year="2024">2024</a>
                 <a href="?year=2025" class="year-btn" data-year="2025">2025</a>
-                <!-- aggiungere qui altri anni/link -->
+                <button type="button" class="year-btn" data-year="2026" disabled>
+                    2026 <small>In preparazione</small>
+                </button>
             </div>
             
             <!-- Statistiche mappatore  -->
@@ -506,6 +527,13 @@
     <script>
         // Configurazione dei link-anni + JSON per parsing mappatori
         const yearsConfig = {
+            "2026": {
+                pending: true,
+                ncs: "top_100_italia_2026_ncs.html",
+                nmod: "top_100_italia_2026_nmod.html",
+                ncs_json: "top_100_italia_2026_ncs.json",
+                nmod_json: "top_100_italia_2026_nmod.json"
+            },
             "2025": {
                 ncs: "top_100_italia_2025_ncs.html",
                 nmod: "top_100_italia_2025_nmod.html",
@@ -610,14 +638,11 @@
 
 		// Funzione aggiorna pagina x anno selezionato
 		function updatePageForYear(year) {
-			const config = yearsConfig[year];
-			if (!config) {
-				// fallback anno
-				const availableYears = Object.keys(yearsConfig);
-				year = availableYears[0] || '2025';
-				config = yearsConfig[year];
+			if (!Object.hasOwn(yearsConfig, year) || yearsConfig[year].pending) {
+				year = '2025';
 			}
-			
+			const config = yearsConfig[year];
+
 			document.getElementById('link-ncs').href = config.ncs;
 			document.getElementById('link-nmod').href = config.nmod;
 			
@@ -684,7 +709,7 @@
 			const searchTerm = exactMapperName.toLowerCase().trim();
 			console.log(`[STATS] Calcolo statistiche per: ${exactMapperName}`);
 			
-			const yearButtons = document.querySelectorAll('.year-btn');
+			const yearButtons = document.querySelectorAll('.year-btn:not(:disabled)');
 			const stats = {
 				mapperName: exactMapperName,
 				totalYears: 0,
@@ -876,7 +901,7 @@
 		// Funzione principale di filtro con caricamento completo
 		async function filterYearsByMapperJSON(mapperName) {
 			const searchTerm = mapperName.trim();
-			const yearButtons = document.querySelectorAll('.year-btn');
+			const yearButtons = document.querySelectorAll('.year-btn:not(:disabled)');
 			const feedback = document.getElementById('filter-feedback');
 			const progressContainer = document.getElementById('progress-container');
 			const progressBar = document.getElementById('progress-bar');
@@ -1180,6 +1205,8 @@
 
 				// Inizializzazione DOM ready
 				document.addEventListener('DOMContentLoaded', function() {
+                    document.querySelector('button.year-btn[data-year="2026"]').disabled = yearsConfig['2026'].pending;
+
 					const currentYear = getYearFromURL();
 					updatePageForYear(currentYear);
 					
