@@ -70,7 +70,7 @@ function regionalBand(value) {
   return index + 1;
 }
 
-function rasterDateLabel(metadata) {
+function snapshotDateLabel(metadata) {
   const interval = metadata?.snapshot_range;
   if (interval) {
     const start = Date.parse(interval.from);
@@ -83,13 +83,31 @@ function rasterDateLabel(metadata) {
     return label;
   }
 
-  const timestamp = Date.parse(metadata ? metadata.snapshot : "2026-12-04");
+  const timestamp = Date.parse(metadata?.snapshot);
   return Number.isFinite(timestamp) ? `Dati del ${date.format(timestamp)}` : "";
+}
+
+function regionalSnapshotLabel(summary) {
+  const regions = Object.values(summary);
+  if (!regions.length) return "";
+
+  const snapshots = regions.map(region => Date.parse(region.snapshot));
+  const dated = snapshots.filter(Number.isFinite);
+  if (!dated.length) return "Data degli snapshot regionali non disponibile";
+  if (new Set(snapshots).size === 1) {
+    return snapshotDateLabel({ snapshot: new Date(dated[0]).toISOString() });
+  }
+
+  return snapshotDateLabel({ snapshot_range: {
+    from: new Date(Math.min(...dated)).toISOString().slice(0, 10),
+    to: new Date(Math.max(...dated)).toISOString().slice(0, 10),
+    undated: regions.length - dated.length,
+  } });
 }
 
 function renderLegend(rasterMetadata) {
   if (rasterMode) {
-    const dates = rasterDateLabel(rasterMetadata);
+    const dates = snapshotDateLabel(rasterMetadata ?? { snapshot: "2026-12-04" });
     const cellKm = number.format((rasterMetadata?.size ?? 1000) / 1000);
     legendNote.textContent = `Riquadri da ${cellKm} × ${cellKm} km.`;
     if (dates) legendNote.textContent += ` ${dates}.`;
@@ -134,6 +152,13 @@ async function loadRegions() {
   ]);
 
   renderLegend(rasterMetadata);
+  const snapshot = document.getElementById("regional-snapshot");
+  if (snapshot) {
+    const label = regionalSnapshotLabel(summary);
+    snapshot.hidden = !label;
+    if (label) snapshot.textContent = `${label}.`;
+  }
+
   const cartoBounds = rasterMetadata?.carto?.bounds;
   const useCarto = !rasterMode || Array.isArray(cartoBounds);
   const map = makeMap(useCarto);

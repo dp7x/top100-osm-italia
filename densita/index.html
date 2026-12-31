@@ -9,7 +9,7 @@
   <script defer src="assets/vendor/leaflet.js"></script>
   <script defer src="assets/vendor/proj4.js"></script>
   <script defer src="assets/scala.js"></script>
-  <script defer src="assets/regioni.js?v=2"></script>
+  <script defer src="assets/regioni.js?v=3"></script>
 </head>
 <body>
   <main>
@@ -28,6 +28,9 @@
         <h2 id="legenda-titolo">Densità media (nodi/km²)</h2>
         <ul id="legend"></ul>
         <p class="note" id="legend-note"></p>
+        <p class="note" id="regional-snapshot" hidden></p>
+        <p class="note">La mappa mostra la quantità di nodi OpenStreetMap per km². La densità è un indicatore di dove si è concentrato il lavoro dei mappatori nel tempo. La vista <strong>Ultima modifica</strong> mostra dove quel lavoro è più recente.</p>
+        <p class="note"><strong>N.B.</strong> La densità non è un indicatore di qualità. Più nodi non significano necessariamente dati migliori o più informazioni utili. Il conteggio non valuta inoltre quanti tag sono associati ai singoli oggetti né se siano corretti.</p>
       </section>
       <p id="status" role="status">Caricamento delle regioni…</p>
     </section>
