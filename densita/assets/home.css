@@ -25,7 +25,7 @@ a:focus-visible, select:focus-visible { outline: 2px solid #177d67; outline-offs
 .note { margin: 10px 0 0; }
 #region-detail, #status { margin: 0; }
 #region-detail:not(:empty) { margin-top: 8px; font-size: .9rem; }
-#open-region:not([hidden]) {
+#open-region:not([hidden]), .download-image {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,7 +40,7 @@ a:focus-visible, select:focus-visible { outline: 2px solid #177d67; outline-offs
   text-decoration: none;
   font-weight: 700;
 }
-#open-region:hover { background: #103f36; }
+#open-region:hover, .download-image:hover { background: #103f36; }
 footer { padding: 12px 18px; }
 @media (max-width: 700px) {
   main { grid-template-columns: minmax(0, 1fr); }

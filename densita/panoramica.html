@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Densità OSM · Mappa nazionale PNG</title>
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
-  <link rel="stylesheet" href="assets/home.css?v=2">
+  <link rel="stylesheet" href="assets/home.css?v=3">
   <script defer src="assets/vendor/leaflet.js"></script>
   <script defer src="assets/vendor/proj4.js"></script>
   <script defer src="assets/scala.js"></script>
@@ -15,7 +15,10 @@
   <main>
     <section class="panel" aria-labelledby="titolo">
       <h1 id="titolo">Mappa nazionale OSM</h1>
-      <a class="overview" href="./">← Torna alle regioni</a>
+      <div>
+        <a class="overview" href="./">← Torna alle regioni</a>
+        <a class="download-image" href="assets/densita-quadratini.png" download="densita-osm-italia.png">Scarica l’immagine PNG</a>
+      </div>
       <div>
         <label for="regione">Scegli una regione</label>
         <select id="regione" disabled>
@@ -28,6 +31,8 @@
         <h2 id="legenda-titolo">Densità dei quadratini (nodi/km²)</h2>
         <ul id="legend"></ul>
         <p class="note" id="legend-note"></p>
+        <p class="note">La mappa mostra la quantità di nodi OpenStreetMap per km². La densità è un indicatore di dove si è concentrato il lavoro dei mappatori nel tempo. La vista <strong>Ultima modifica</strong> mostra dove quel lavoro è più recente.</p>
+        <p class="note"><strong>N.B.</strong> La densità non è un indicatore di qualità. Più nodi non significano necessariamente dati migliori o più informazioni utili. Il conteggio non valuta inoltre quanti tag sono associati ai singoli oggetti né se siano corretti.</p>
       </section>
       <p id="status" role="status">Caricamento delle regioni…</p>
     </section>
