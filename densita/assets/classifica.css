@@ -1,0 +1,47 @@
+main.regional-ranking {
+  display: block;
+  min-height: auto;
+  max-width: 760px;
+  margin: 20px auto;
+  padding: clamp(12px, 3vw, 24px);
+}
+.regional-ranking h1 { margin: 12px 0 16px; }
+.ranking-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ranking-download {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 650;
+}
+.ranking-download:hover { background: #103f36; }
+
+.regional-ranking table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.regional-ranking th,
+.regional-ranking td {
+  padding: 9px clamp(4px, 1.6vw, 15px);
+  border-bottom: 1px solid #dfe8e3;
+  text-align: left;
+}
+.regional-ranking th {
+  background: #e9f1ee;
+  color: #234541;
+}
+.regional-ranking .ranking-number { text-align: right; }
+
+

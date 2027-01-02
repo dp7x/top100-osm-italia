@@ -58,3 +58,5 @@ footer { padding: 12px 18px; }
 #map .leaflet-tile-pane .leaflet-layer {
   filter: grayscale(.80) saturate(.50) opacity(.6);
 }
+
+.overview-links { display: grid; gap: 8px; }
